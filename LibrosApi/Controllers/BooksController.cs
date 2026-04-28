@@ -16,14 +16,12 @@ public class BooksController : ControllerBase
         _context = context;
     }
 
-    // GET: api/books (Para ver todos los libros)
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Book>>> GetBooks()
     {
         return await _context.Books.Include(b => b.Reviews).ToListAsync();
     }
 
-    // POST: api/books (Para crear un libro nuevo)
     [HttpPost]
     public async Task<ActionResult<Book>> PostBook(Book book)
     {

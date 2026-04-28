@@ -19,7 +19,6 @@ public class AuthController : ControllerBase
     [HttpPost("register")]
     public async Task<ActionResult<User>> Register(User user)
     {
-        // En un proyecto real, aquí encriptaríamos la contraseña con BCrypt
         _context.Users.Add(user);
         await _context.SaveChangesAsync();
         return Ok(new { message = "Usuario registrado con éxito" });
@@ -33,7 +32,6 @@ public class AuthController : ControllerBase
 
         if (dbUser == null) return Unauthorized("Credenciales incorrectas");
 
-        // Por ahora devolveremos el nombre de usuario como "token" simplificado
         return Ok(new { username = dbUser.Username });
     }
 }
